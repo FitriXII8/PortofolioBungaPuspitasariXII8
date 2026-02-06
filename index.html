@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunga Puspitasari - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 9999px;
+      height: 8px;
+      animation: skillFill 1.5s ease-out forwards;
+    }
+    
+    @keyframes skillFill {
+      from { width: 0; }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+    
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -29px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+  </style>
+</head>
+<body class="h-full font-body" style="background-color: #faf8ff;">
+  <div class="h-full overflow-auto">
+    <!-- Decorative Blobs -->
+    <div class="blob w-72 h-72 top-20 left-10 fixed" style="background-color: rgba(102, 126, 234, 0.3);"></div>
+    <div class="blob w-96 h-96 top-40 right-10 fixed" style="background-color: rgba(118, 75, 162, 0.2);"></div>
+    
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md" style="background-color: rgba(250, 248, 255, 0.9);">
+      <nav class="max-w-6xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <a href="#home" class="font-display text-2xl font-bold gradient-text" id="nav-name">Bunga P.</a>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#home" class="nav-link text-gray-700 hover:text-purple-600 transition-colors">Home</a>
+            <a href="#about" class="nav-link text-gray-700 hover:text-purple-600 transition-colors">About</a>
+            <a href="#skills" class="nav-link text-gray-700 hover:text-purple-600 transition-colors">Skills</a>
+            <a href="#portfolio" class="nav-link text-gray-700 hover:text-purple-600 transition-colors">Portfolio</a>
+            <a href="#contact" class="nav-link text-gray-700 hover:text-purple-600 transition-colors">Contact</a>
+          </div>
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-purple-100">
+          <div class="flex flex-col gap-4 pt-4">
+            <a href="#home" class="text-gray-700 hover:text-purple-600 transition-colors">Home</a>
+            <a href="#about" class="text-gray-700 hover:text-purple-600 transition-colors">About</a>
+            <a href="#skills" class="text-gray-700 hover:text-purple-600 transition-colors">Skills</a>
+            <a href="#portfolio" class="text-gray-700 hover:text-purple-600 transition-colors">Portfolio</a>
+            <a href="#contact" class="text-gray-700 hover:text-purple-600 transition-colors">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 relative">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-center md:text-left animate-fade-in">
+          <p class="text-purple-600 font-medium mb-2 animate-delay-1" style="opacity: 0; animation-fill-mode: forwards;">👋 Halo, perkenalkan</p>
+          <h1 class="font-display text-5xl md:text-6xl font-bold text-gray-800 mb-4 animate-delay-2" style="opacity: 0; animation-fill-mode: forwards;" id="hero-name">
+            Bunga Puspitasari
+          </h1>
+          <p class="text-xl text-gray-600 mb-6 animate-delay-3" style="opacity: 0; animation-fill-mode: forwards;" id="hero-tagline">
+            Siswa Kelas 12 | Enthusiast in Psychology & Japanese Language
+          </p>
+          <p class="text-gray-500 mb-8 leading-relaxed max-w-lg animate-delay-4" style="opacity: 0; animation-fill-mode: forwards;">
+            Tahun ini saya berusia 18 tahun, bersekolah di SMAN 1 Subang. Hobi saya adalah membaca novel fiksi, mendengarkan musik, dan berinteraksi dengan teman-teman 📚🎵
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <a href="#portfolio" class="px-8 py-3 rounded-full text-white font-medium shadow-lg hover:shadow-xl transition-all card-hover" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              Lihat Portfolio
+            </a>
+            <a href="#contact" class="px-8 py-3 rounded-full border-2 border-purple-500 text-purple-600 font-medium hover:bg-purple-50 transition-all">
+              Hubungi Saya
+            </a>
+          </div>
+        </div>
+        <div class="relative animate-fade-in animate-delay-2" style="opacity: 0; animation-fill-mode: forwards;">
+          <div class="w-72 h-72 md:w-96 md:h-96 mx-auto rounded-full overflow-hidden shadow-2xl" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 4px;">
+            <div class="w-full h-full rounded-full bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center">
+              <svg class="w-48 h-48 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Decorative Elements -->
+          <div class="absolute -top-4 -right-4 w-20 h-20 bg-yellow-300 rounded-full opacity-80 animate-bounce" style="animation-duration: 3s;"></div>
+          <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-pink-300 rounded-full opacity-80 animate-bounce" style="animation-duration: 2.5s;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 relative" style="background-color: #ffffff;">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="font-display text-4xl font-bold text-gray-800 mb-4">Tentang Saya</h2>
+          <div class="w-24 h-1 mx-auto rounded-full" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Background -->
+          <div class="card-hover p-8 rounded-2xl shadow-lg" style="background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="text-3xl">📖</span>
+              <h3 class="font-display text-2xl font-semibold text-gray-800">Latar Belakang</h3>
+            </div>
+            <p class="text-gray-600 leading-relaxed">
+              Saya menempuh pendidikan dari jenjang Paud hingga sekarang duduk di bangku SMA. Selama di SMP dan SMA, saya aktif berorganisasi. Di SMP saya mengikuti OSIS, dan di SMA saya mengikuti MPK. Saya juga tertarik untuk mengambil jurusan sosial humaniora, khususnya jurusan Psikologi.
+            </p>
+          </div>
+          
+          <!-- Goals -->
+          <div class="card-hover p-8 rounded-2xl shadow-lg" style="background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 100%);">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="text-3xl">🎯</span>
+              <h3 class="font-display text-2xl font-semibold text-gray-800">Minat & Tujuan</h3>
+            </div>
+            <ul class="text-gray-600 space-y-3">
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-1">✦</span>
+                <span>Melanjutkan studi ke jurusan Psikologi di Universitas Pendidikan Indonesia</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-1">✦</span>
+                <span>Tertarik di bidang bahasa, khususnya bahasa Jepang</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-1">✦</span>
+                <span>Berkarir sebagai Human Resource atau Psikolog Industri & Organisasi</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-1">✦</span>
+                <span>Berminat menjadi interpreter di perusahaan Jepang</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education Timeline -->
+        <div class="mt-16">
+          <h3 class="font-display text-2xl font-semibold text-gray-800 mb-8 text-center">📚 Riwayat Pendidikan</h3>
+          <div class="max-w-2xl mx-auto relative">
+            <div class="absolute left-4 top-0 bottom-0 w-0.5" style="background: linear-gradient(to bottom, #667eea, #764ba2);"></div>
+            <div class="space-y-6 pl-12">
+              <div class="timeline-item relative card-hover p-4 rounded-xl" style="background-color: #f9fafb;">
+                <p class="font-semibold text-gray-800">SMAN 1 Subang</p>
+                <p class="text-sm text-purple-600">2022 - Sekarang</p>
+              </div>
+              <div class="timeline-item relative card-hover p-4 rounded-xl" style="background-color: #f9fafb;">
+                <p class="font-semibold text-gray-800">MTsN 1 Subang</p>
+                <p class="text-sm text-purple-600">2019 - 2022</p>
+              </div>
+              <div class="timeline-item relative card-hover p-4 rounded-xl" style="background-color: #f9fafb;">
+                <p class="font-semibold text-gray-800">SDN Dangdeur 2</p>
+                <p class="text-sm text-purple-600">2013 - 2019</p>
+              </div>
+              <div class="timeline-item relative card-hover p-4 rounded-xl" style="background-color: #f9fafb;">
+                <p class="font-semibold text-gray-800">PAUD Kober Sapakat</p>
+                <p class="text-sm text-purple-600">2011 - 2013</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keunggulan -->
+        <div class="mt-16 text-center">
+          <div class="inline-block p-8 rounded-2xl shadow-lg card-hover" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <span class="text-4xl mb-4 block">⭐</span>
+            <h3 class="font-display text-xl font-semibold text-white mb-3">Keunggulan Pribadi</h3>
+            <p class="text-purple-100 max-w-md">
+              Mampu bersosialisasi dengan baik, menjalin hubungan pertemanan yang harmonis, serta memiliki keahlian di bidang bahasa Jepang.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6" style="background-color: #faf8ff;">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="font-display text-4xl font-bold text-gray-800 mb-4">Keahlian</h2>
+          <div class="w-24 h-1 mx-auto rounded-full" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Hard Skills -->
+          <div class="p-8 rounded-2xl shadow-lg card-hover" style="background-color: #ffffff;">
+            <div class="flex items-center gap-3 mb-8">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">💻</span>
+              <h3 class="font-display text-2xl font-semibold text-gray-800">Hard Skills</h3>
+            </div>
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700 font-medium">Canva Design</span>
+                  <span class="text-purple-600">85%</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="skill-bar" style="width: 85%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700 font-medium">Writing</span>
+                  <span class="text-purple-600">80%</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="skill-bar" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700 font-medium">Bahasa Jepang</span>
+                  <span class="text-purple-600">75%</span>
+                </div>
+                <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="skill-bar" style="width: 75%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Soft Skills -->
+          <div class="p-8 rounded-2xl shadow-lg card-hover" style="background-color: #ffffff;">
+            <div class="flex items-center gap-3 mb-8">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🤝</span>
+              <h3 class="font-display text-2xl font-semibold text-gray-800">Soft Skills</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl text-center card-hover" style="background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);">
+                <span class="text-3xl block mb-2">💬</span>
+                <p class="font-medium text-gray-700">Komunikasi</p>
+              </div>
+              <div class="p-4 rounded-xl text-center card-hover" style="background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 100%);">
+                <span class="text-3xl block mb-2">👥</span>
+                <p class="font-medium text-gray-700">Kerja Tim</p>
+              </div>
+              <div class="p-4 rounded-xl text-center card-hover" style="background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);">
+                <span class="text-3xl block mb-2">⏰</span>
+                <p class="font-medium text-gray-700">Manajemen Waktu</p>
+              </div>
+              <div class="p-4 rounded-xl text-center card-hover" style="background: linear-gradient(135deg, #f5f3ff 0%, #fce7f3 100%);">
+                <span class="text-3xl block mb-2">🎯</span>
+                <p class="font-medium text-gray-700">Problem Solving</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 px-6" style="background-color: #ffffff;">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="font-display text-4xl font-bold text-gray-800 mb-4">Portfolio & Prestasi</h2>
+          <div class="w-24 h-1 mx-auto rounded-full" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Achievement Cards -->
+          <div class="group card-hover rounded-2xl overflow-hidden shadow-lg" style="background-color: #faf8ff;">
+            <div class="h-40 flex items-center justify-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              <span class="text-6xl">🏆</span>
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full text-purple-700" style="background-color: #ede9fe;">Provinsi</span>
+              <h4 class="font-display text-xl font-semibold text-gray-800 mt-3 mb-2">Juara 2 Cerdas Cermat Bahasa Jepang</h4>
+              <p class="text-gray-500 text-sm">Tingkat Provinsi Jawa Barat</p>
+            </div>
+          </div>
+          
+          <div class="group card-hover rounded-2xl overflow-hidden shadow-lg" style="background-color: #faf8ff;">
+            <div class="h-40 flex items-center justify-center" style="background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);">
+              <span class="text-6xl">🥈</span>
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full text-pink-700" style="background-color: #fce7f3;">Kota</span>
+              <h4 class="font-display text-xl font-semibold text-gray-800 mt-3 mb-2">Juara 2 Cerdas Cermat Bahasa Jepang</h4>
+              <p class="text-gray-500 text-sm">Tingkat Kota Bandung</p>
+            </div>
+          </div>
+          
+          <div class="group card-hover rounded-2xl overflow-hidden shadow-lg" style="background-color: #faf8ff;">
+            <div cla
